@@ -1,0 +1,407 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile in LocalBiz Audit",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's primary email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL to the user's profile picture"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of account creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "SavedAudit": {
+      "title": "SavedAudit",
+      "description": "Audited website report record associated with a user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Audit unique identifier"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who owns or saved the audit"
+        },
+        "targetUrl": {
+          "type": "string",
+          "description": "Target website URL scanned"
+        },
+        "finalUrl": {
+          "type": "string",
+          "description": "Resolved destination URL"
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain name of the scanned website"
+        },
+        "overallScore": {
+          "type": "number",
+          "description": "Overall score 0-100"
+        },
+        "seoScore": {
+          "type": "number",
+          "description": "Technical SEO score 0-100"
+        },
+        "performanceScore": {
+          "type": "number",
+          "description": "Performance score 0-100"
+        },
+        "securityMobileScore": {
+          "type": "number",
+          "description": "Security and mobile score 0-100"
+        },
+        "stats": {
+          "type": "object",
+          "description": "Passed, warnings, failed counts"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when audit was saved"
+        }
+      },
+      "required": ["id", "userId", "domain", "overallScore", "targetUrl"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Authoritative payment product configuration stored in Firestore",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable product document ID (e.g. intro_deep_audit, agency_pro_monthly)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display name"
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short marketing headline"
+        },
+        "description": {
+          "type": "string",
+          "description": "Full product description"
+        },
+        "pricePaise": {
+          "type": "integer",
+          "description": "Authoritative amount in integer paise (e.g. 39900 for INR 399)"
+        },
+        "priceFormatted": {
+          "type": "string",
+          "description": "Formatted price string (e.g. ₹399)"
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code (INR)"
+        },
+        "billingType": {
+          "type": "string",
+          "enum": ["one_time", "recurring"],
+          "description": "Billing cadence"
+        },
+        "interval": {
+          "type": "string",
+          "enum": ["month", "year"],
+          "description": "Recurring interval if billingType is recurring"
+        },
+        "providerPlanId": {
+          "type": "string",
+          "description": "Razorpay subscription plan ID for recurring products"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the product is currently active for purchase"
+        },
+        "badge": {
+          "type": "string",
+          "description": "Optional UI tag badge"
+        },
+        "features": {
+          "type": "array",
+          "description": "List of included features"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last catalog modification"
+        }
+      },
+      "required": ["id", "name", "pricePaise", "currency", "billingType", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Payment order record created by authenticated users",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Internal order identifier or provider order ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of customer"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Purchased product identifier"
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product title at purchase time"
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Authoritative charge amount in integer paise"
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Payment gateway provider (razorpay)"
+        },
+        "providerOrderId": {
+          "type": "string",
+          "description": "Razorpay order ID (e.g. order_xxx)"
+        },
+        "providerPaymentId": {
+          "type": "string",
+          "description": "Razorpay payment ID once captured"
+        },
+        "providerSubscriptionId": {
+          "type": "string",
+          "description": "Razorpay subscription ID if subscription order"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["created", "paid", "failed", "cancelled"],
+          "description": "Current lifecycle status of the order"
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Customer email address"
+        },
+        "targetUrl": {
+          "type": "string",
+          "description": "Audited target website URL"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Customer instructions or notes"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when order was created"
+        },
+        "paidAt": {
+          "type": "string",
+          "description": "ISO timestamp when payment was verified"
+        }
+      },
+      "required": ["orderId", "userId", "productId", "amount", "currency", "status"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Verified transaction record for accounting and client receipts",
+      "type": "object",
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "description": "Provider payment ID (e.g. pay_xxx)"
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Referenced order ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Purchasing customer Firebase Auth UID"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Purchased product ID"
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Paid amount in paise"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Payment processor name"
+        },
+        "status": {
+          "type": "string",
+          "description": "Payment status (captured, failed, refunded)"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "description": "Server verification timestamp"
+        }
+      },
+      "required": ["paymentId", "orderId", "userId", "amount", "currency", "status"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Recurring subscription state mapped to Razorpay subscriptions",
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "description": "Provider subscription ID (e.g. sub_xxx)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Subscriber Firebase Auth UID"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Subscribed product ID"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Provider name"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["created", "authenticated", "active", "pending", "halted", "cancelled", "completed", "expired"],
+          "description": "Razorpay subscription status"
+        },
+        "currentPeriodStart": {
+          "type": "string",
+          "description": "ISO timestamp of current billing period start"
+        },
+        "currentPeriodEnd": {
+          "type": "string",
+          "description": "ISO timestamp of current billing period end"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Subscription start timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last status transition timestamp"
+        }
+      },
+      "required": ["subscriptionId", "userId", "productId", "status"]
+    },
+    "Entitlement": {
+      "title": "Entitlement",
+      "description": "Granted customer privileges and active plan tier",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Customer Firebase Auth UID"
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["free", "intro_deep_audit", "agency_pro"],
+          "description": "Active tier identifier"
+        },
+        "activePlans": {
+          "type": "array",
+          "description": "List of active product IDs"
+        },
+        "features": {
+          "type": "object",
+          "description": "Feature flag map"
+        },
+        "grantedAt": {
+          "type": "string",
+          "description": "Timestamp when entitlement was granted"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Optional expiry timestamp for subscriptions"
+        }
+      },
+      "required": ["userId", "tier"]
+    },
+    "WebhookEvent": {
+      "title": "WebhookEvent",
+      "description": "Processed webhook idempotency records",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "description": "Razorpay event ID or generated event hash"
+        },
+        "event": {
+          "type": "string",
+          "description": "Webhook event name (e.g. payment.captured)"
+        },
+        "receivedAt": {
+          "type": "string",
+          "description": "ISO timestamp of webhook receipt"
+        },
+        "processed": {
+          "type": "boolean",
+          "description": "Whether event was successfully processed"
+        }
+      },
+      "required": ["eventId", "event", "receivedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents stored by user UID"
+    },
+    "/audits/{auditId}": {
+      "schema": "SavedAudit",
+      "description": "Saved website audit records"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Active product catalog read by clients and server"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Orders created by server; read-only for owner"
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Verified payments created by server; read-only for owner"
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": "Subscription",
+      "description": "Subscriptions created/updated by server; read-only for owner"
+    },
+    "/entitlements/{userId}": {
+      "schema": "Entitlement",
+      "description": "Customer entitlements created/updated by server; read-only for owner"
+    },
+    "/webhook_events/{eventId}": {
+      "schema": "WebhookEvent",
+      "description": "Internal server webhook idempotency records; denied to all clients"
+    }
+  }
+}

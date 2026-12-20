@@ -1,0 +1,8 @@
+{
+  "name": "LocalBiz Audit",
+  "description": "Secure, animated website SEO and performance audit platform for freelancers, agencies, and local business consultants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
